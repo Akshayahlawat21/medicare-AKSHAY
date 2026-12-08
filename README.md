@@ -8,7 +8,7 @@ A full-stack, role-based Hospital & Pharmacy Management application built with *
 
 | Layer | Choice | Libraries / Tools |
 |---|---|---|
-| **Frontend** | React 18 (Vite 6) | React Router v7, Axios, Tailwind CSS v3, Recharts, Lucide React |
+| **Frontend** | React 18 (Vite 7) | React Router v7, Axios, Tailwind CSS v3, Recharts, Lucide React |
 | **Backend** | Node.js (v22+) + Express 4 | `pg` (node-postgres), `jsonwebtoken`, `bcryptjs`, `helmet`, `cors`, `morgan` |
 | **Database** | PostgreSQL 16 | Partial unique indexes, check constraints, JSONB timings, `pg_dump` |
 
@@ -112,6 +112,19 @@ npm test
 6. **Strict Backend RBAC & Data Scoping (`R5`, `R6`)**: JWT-derived `req.user` scopes all patient and doctor queries; unauthenticated requests return `401` and wrong roles return `403`.
 7. **Deactivated Doctor Edge Case (`R9`)**: Setting `is_available = false` hides the doctor from patient search and blocks new bookings (`400`), while preserving historical appointments and prescriptions.
 8. **Soft-Delete on Prescription Medicines**: Removing a medicine from an existing prescription sets `is_deleted = TRUE` on `prescription_items` to preserve auditability.
+
+---
+
+## Screenshots
+
+### Login & Role Selection
+![MediCare Login & Role Selection](docs/screenshots/login-role-selection.jpg)
+
+### Patient Dashboard
+![MediCare Patient Dashboard](docs/screenshots/patient-dashboard.jpg)
+
+### Admin Overview & Analytics
+![MediCare Admin Overview](docs/screenshots/admin-overview.jpg)
 
 ---
 
