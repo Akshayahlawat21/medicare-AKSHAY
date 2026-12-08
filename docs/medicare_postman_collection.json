@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "MediCare Smart Hospital & Pharmacy API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login (Patient)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"priya@medicare.in\",\n  \"password\": \"patient123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login (Doctor)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"dr.rao@medicare.in\",\n  \"password\": \"doctor123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Doctors - Search & Filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors?search=Cardiologist&sort=rating&page=1&limit=10"
+      }
+    },
+    {
+      "name": "Doctors - Live Slots",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/1/slots?date=2026-12-10"
+      }
+    },
+    {
+      "name": "Appointments - Book Slot",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/appointments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctor_id\": 1,\n  \"appointment_date\": \"2026-12-10\",\n  \"slot_time\": \"11:00\",\n  \"reason\": \"Chest pain follow-up\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Pharmacy - Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [{ \"medicine_id\": 1, \"qty\": 2 }],\n  \"shipping_address\": \"14 Indiranagar, Bengaluru\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/dashboard"
+      }
+    }
+  ]
+}
