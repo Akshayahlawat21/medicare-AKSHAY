@@ -54,7 +54,8 @@ medicare/
 └── docs/
     ├── API_DOCS.md             # Endpoint & error reference
     ├── ER_DIAGRAM.md           # Mermaid ER diagram
-    └── medicare_postman_collection.json
+    ├── medicare_postman_collection.json
+    └── screenshots/            # App screenshots for README
 ```
 
 ---
@@ -78,7 +79,11 @@ psql -U postgres -d medicare -f database/medicare_dump.sql
 ```bash
 cd backend
 cp .env.example .env
-# Update DATABASE_URL in .env if your PostgreSQL username/password/port differs
+# Default .env values:
+# PORT=5000
+# DATABASE_URL=postgresql://postgres:postgres@localhost:5432/medicare
+# JWT_SECRET=medicare_super_secret_jwt_key_change_in_production
+# CLIENT_URL=http://localhost:5173
 npm install
 npm run dev
 ```
@@ -99,6 +104,18 @@ Open `http://localhost:5173` in your browser and sign in using any of the demo a
 cd backend
 npm test
 ```
+
+---
+
+## Features
+
+- **Role-Based Authentication & RBAC**: JWT login for `PATIENT`, `DOCTOR`, `PHARMACIST`, and `ADMIN` with strict backend route guards (`401`/`403`) and self-registration restricted to patients.
+- **Doctor Search & Profile**: Search by doctor name, specialization, or symptom (e.g. `fever` → General Physician); filter by fee, rating, experience, and today/tomorrow availability; sort and paginate; view reviews and clinic timings.
+- **Live Appointment Booking**: Real-time slot availability per doctor/date, weekly-off and past-slot blocking, reschedule/cancel flows, and Doctor's Today's Queue with `COMPLETED` / `NO_SHOW` actions.
+- **Digital Prescriptions**: Doctors write prescriptions linked to visits from the medicine master (and order lab tests directly); patients view, print/save as PDF, and send prescribed medicines straight to their pharmacy cart.
+- **Pharmacy & Stock Management**: Pharmacist CRUD for medicines with low-stock (`< 10`) and expiry alerts, patient cart + checkout with atomic stock decrement, and order fulfilment (`PENDING` → `DELIVERED` / `CANCELLED`).
+- **Lab Tests & Reports**: Master test catalog, patient/doctor test booking, status workflow (`BOOKED` → `SAMPLE_COLLECTED` → `REPORT_READY`), and printable diagnostic reports.
+- **Live Dashboards & CSV Export**: Role-specific dashboards backed by PostgreSQL queries, Recharts 7-day bar chart and department-wise donut chart on Admin Overview, user management, and CSV exports.
 
 ---
 
